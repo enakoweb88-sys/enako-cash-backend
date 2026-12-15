@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: enako-cash-api
+    runtime: docker
+    plan: 1c-2g
+    healthCheckPath: /api/v1/health
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    preDeployCommand: npm run prisma:deploy
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: SUPABASE_DB_PROJECT_REF
+        value: ltdodqloxdpnsvthkowl
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: CASH_JWT_SECRET
+        generateValue: true
+      - key: CASH_ACCESS_GRANTS
+        value: "{}"
+      - key: CASH_RESEND_API_KEY
+        sync: false
+      - key: CASH_MAIL_FROM
+        sync: false
+      - key: CASH_MAIL_REPLY_TO
+        sync: false
+      - key: CORS_ORIGIN
+        value: https://enakootc.com
+      - key: GATEWAY_ACCESS_MODE
+        value: required
+      - key: CF_ACCESS_TEAM_DOMAIN
+        sync: false
+      - key: CF_ACCESS_CASH_AUDIENCE
+        sync: false
+      - key: FILE_SCANNER_MODE
+        value: required
+      - key: FILE_SCANNER_EMBEDDED
+        value: "true"
+      - key: FILE_SCANNER_HOST
+        value: 127.0.0.1
+      - key: FILE_SCANNER_PORT
+        value: "3310"
